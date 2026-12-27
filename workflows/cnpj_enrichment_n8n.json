@@ -1,0 +1,57 @@
+{
+  "name": "Brazil CNPJ Bulk Lookup & Enrichment (Apify)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "When clicking Execute workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/wallandavid~brazil-cnpj-pj-lookup/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"cnpjs\": [\n    \"00.000.000/0001-91\",\n    \"33.000.167/0001-01\"\n  ],\n  \"includeSecondaryCnaes\": true,\n  \"delaySeconds\": 0.3\n}",
+        "options": {}
+      },
+      "id": "apify-cnpj",
+      "name": "Enrich CNPJs via Apify ($0.80/1k)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Execute workflow": {
+      "main": [
+        [
+          {
+            "node": "Enrich CNPJs via Apify ($0.80/1k)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
